@@ -1,0 +1,848 @@
+/*
+=================================================================
+NAVBAR PRINCIPAL - PatitasPerdidas
+=================================================================
+Sistema de navegación responsive con Bootstrap 5
+Incluye estados activos, hover y dropdown de perfil
+*/
+
+/* ========================================
+   CONTENEDOR PRINCIPAL DEL NAVBAR
+======================================== */
+.site-navbar {
+    /* Color de fondo sólido (café medio) */
+    background: var(--pp-coffee-mid);
+    
+    /* Espaciado interno mejorado */
+    padding: 0.75rem 2rem;
+    
+    /* Sombra para dar profundidad */
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    
+    /* Posición sticky para mantener visible al hacer scroll */
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    
+    /* Transición suave */
+    transition: all 0.3s ease;
+}
+
+/* Contenedor interno */
+.site-navbar .container {
+    /* Alineación de items */
+    display: flex;
+    align-items: center;
+    
+    /* Justify content space-between: logo a la izquierda, todo lo demás a la derecha */
+    justify-content: space-between;
+    
+    /* Espaciado mejorado */
+    gap: 1rem;
+    
+    /* Ancho completo */
+    max-width: 100%;
+    width: 100%;
+}
+
+/* ========================================
+   LOGO Y MARCA
+======================================== */
+.site-navbar__brand {
+    /* Display flex para alinear logo y texto */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    /* Color del texto */
+    color: #fff;
+    
+    /* Peso de la fuente */
+    font-weight: 700;
+    
+    /* Transición suave */
+    transition: all 0.3s ease;
+    
+    /* Eliminar subrayado */
+    text-decoration: none;
+    
+    /* Flex shrink para evitar que se comprima */
+    flex-shrink: 0;
+    
+    /* Margen derecho para separar del menú */
+    margin-right: 1.5rem;
+}
+
+/* Efecto hover en la marca */
+.site-navbar__brand:hover {
+    transition: all 0.3s ease;
+}
+
+/* Estado hover del logo/marca */
+.site-navbar__brand:hover {
+    /* Color dorado/miel al pasar el cursor */
+    color: var(--pp-honey) !important;
+    
+    /* Efecto de transformación sutil */
+    transform: translateY(-2px);
+}
+
+/* Imagen del logo dentro de la marca */
+.brand-logo {
+    /* Tamaño del logo */
+    width: 40px;
+    height: 40px;
+    
+    /* Hacer la imagen circular */
+    border-radius: 50%;
+    
+    /* Borde alrededor del logo */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    
+    /* Ajuste de imagen para mantener proporciones */
+    object-fit: cover;
+    
+    /* Transición para efectos */
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover en el logo */
+.site-navbar__brand:hover .brand-logo {
+    /* Borde más visible al hacer hover */
+    border-color: var(--pp-honey);
+    
+    /* Ligero escalado */
+    transform: scale(1.05);
+}
+
+/* Texto de la marca */
+.brand-text {
+    /* Tamaño de fuente del nombre */
+    font-size: 1.25rem;
+    
+    /* Ocultar en pantallas muy pequeñas */
+    @media (max-width: 576px) {
+        display: none;
+    }
+}
+
+/* ========================================
+   MENÚ DE NAVEGACIÓN PRINCIPAL
+======================================== */
+.site-navbar__menu {
+    /* Espaciado entre items del menú (AUMENTADO para mejor separación) */
+    gap: 1rem;
+    
+    /* NO usar flex-grow para no expandir */
+    flex-grow: 0;
+    
+    /* Alineación de items */
+    align-items: center;
+    
+    /* Sin margin para estar pegado */
+    margin: 0;
+}
+
+/* Items individuales del menú */
+.site-navbar__item {
+    /* Posición relativa para el dropdown */
+    position: relative;
+}
+
+/* Links del menú principal */
+.site-navbar__link {
+    /* Fondo transparente por defecto */
+    background-color: transparent !important;
+    
+    /* Color del texto (blanco con transparencia) */
+    color: rgba(255, 255, 255, 0.9) !important;
+    
+    /* BORDE VISIBLE como los botones de autenticación */
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    
+    /* Peso de la fuente */
+    font-weight: 600;
+    
+    /* Tamaño de fuente */
+    font-size: 0.95rem;
+    
+    /* Espaciado interno IGUAL que los botones de autenticación */
+    padding: 0.5rem 1.5rem !important;
+    
+    /* Bordes redondeados como solicitaste */
+    border-radius: 50px;
+    
+    /* Transición suave para todos los efectos */
+    transition: all 0.3s ease;
+    
+    /* Eliminar subrayado */
+    text-decoration: none;
+    
+    /* Cursor pointer para indicar que es clickeable */
+    cursor: pointer;
+    
+    /* Posición relativa para efectos */
+    position: relative;
+}
+
+/* Estado hover de los links - SOLO HOVER, no click */
+.site-navbar__link:hover,
+.site-navbar__item:hover .site-navbar__link {
+    /* Color de fondo al pasar el cursor (dorado/miel) */
+    background-color: var(--pp-honey) !important;
+    
+    /* Color del texto cambia a oscuro para mejor contraste */
+    color: var(--pp-coffee-dark) !important;
+    
+    /* Borde del mismo color */
+    border-color: var(--pp-honey) !important;
+    
+    /* Ligero escalado para feedback visual */
+    transform: translateY(-2px);
+    
+    /* Sombra para dar profundidad */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Eliminar cualquier subrayado */
+    text-decoration: none;
+}
+
+/* Prevenir que se quede el estado activo al hacer click */
+.site-navbar__link:active,
+.site-navbar__link:focus {
+    background-color: transparent !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Pero durante el hover, mantener el estilo */
+.site-navbar__item:hover .site-navbar__link:active,
+.site-navbar__item:hover .site-navbar__link:focus {
+    background-color: var(--pp-honey) !important;
+    color: var(--pp-coffee-dark) !important;
+    border-color: var(--pp-honey) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estado ACTIVO del menú - COLOR ESTÁTICO SEGÚN LA VISTA ACTUAL */
+.site-navbar__link.active {
+    /* Color de fondo fijo (dorado oscuro) */
+    background-color: var(--pp-honey-dark) !important;
+    
+    /* Color del texto para contraste */
+    color: #fff !important;
+    
+    /* Borde del mismo color */
+    border-color: var(--pp-honey-dark) !important;
+    
+    /* Indicador visual de que está activo */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    
+    /* Peso de fuente más pronunciado */
+    font-weight: 700;
+}
+
+/* Estado activo con hover - mantiene el color pero con efecto */
+.site-navbar__link.active:hover {
+    /* Color de fondo se mantiene pero más claro */
+    background-color: var(--pp-honey) !important;
+    
+    /* Color del texto */
+    color: var(--pp-coffee-dark) !important;
+    
+    /* Borde del mismo color */
+    border-color: var(--pp-honey) !important;
+    
+    /* Efecto de elevación */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Flecha del dropdown */
+.site-navbar__link.dropdown-toggle::after {
+    /* Espaciado antes de la flecha */
+    margin-left: 0.5rem;
+    
+    /* Transición para rotación */
+    transition: transform 0.3s ease;
+}
+
+/* Rotación de la flecha cuando el dropdown está abierto */
+.site-navbar__link.dropdown-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   MENÚ DESPLEGABLE (DROPDOWN)
+======================================== */
+/* Posicionamiento del item para permitir dropdown absoluto */
+.site-navbar__item {
+    position: relative;
+}
+
+/* Menú desplegable (DROPDOWN) */
+.site-navbar__dropdown {
+    /* Borde redondeado del dropdown */
+    border-radius: 12px;
+    
+    /* Borde sutil */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    
+    /* Sombra pronunciada para profundidad */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    
+    /* Espaciado interno */
+    padding: 0.5rem 0;
+    
+    /* SIN margen superior - pegado al botón */
+    margin-top: 0;
+    
+    /* Padding superior para separar visualmente */
+    padding-top: 0.75rem;
+    
+    /* Ancho mínimo del dropdown */
+    min-width: 200px;
+    
+    /* Oculto por defecto */
+    display: none;
+    opacity: 0;
+    
+    /* Posicionamiento absoluto */
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    
+    /* Fondo blanco */
+    background-color: #fff;
+    
+    /* Transición suave */
+    transition: opacity 0.3s ease;
+    
+    /* Asegurar que sea clickeable */
+    pointer-events: auto;
+}
+
+/* Mostrar dropdown al hacer hover en el item padre O en el menú mismo */
+.site-navbar__item:hover .site-navbar__dropdown,
+.site-navbar__dropdown:hover {
+    display: block;
+    opacity: 1;
+}
+
+/* Animación de entrada del dropdown */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Items dentro del dropdown */
+.site-navbar__dropdown-item {
+    /* Color del texto */
+    color: var(--pp-coffee-dark);
+    
+    /* Espaciado interno */
+    padding: 0.6rem 1.25rem;
+    
+    /* Peso de fuente */
+    font-weight: 500;
+    
+    /* Tamaño de fuente */
+    font-size: 0.9rem;
+    
+    /* Transición suave */
+    transition: all 0.2s ease;
+}
+
+/* Hover en items del dropdown */
+.site-navbar__dropdown-item:hover {
+    /* Color de fondo al pasar el cursor */
+    background-color: var(--pp-honey-light);
+    
+    /* Color del texto */
+    color: var(--pp-coffee-dark);
+    
+    /* Desplazamiento hacia la derecha */
+    padding-left: 1.5rem;
+}
+
+/* Item activo dentro del dropdown */
+.site-navbar__dropdown-item.active {
+    /* Color de fondo para item activo */
+    background-color: var(--pp-terracotta);
+    
+    /* Color del texto */
+    color: #fff;
+    
+    /* Peso de fuente más pronunciado */
+    font-weight: 600;
+}
+
+/* ========================================
+   SECCIÓN DE AUTENTICACIÓN
+======================================== */
+.site-navbar__auth {
+    /* Display flex para alinear botones */
+    display: flex;
+    
+    /* Espaciado entre botones */
+    gap: 1rem;
+    
+    /* Alineación de items */
+    align-items: center;
+    
+    /* Evitar que se comprima */
+    flex-shrink: 0;
+    
+    /* Sin margin auto para estar pegado al menú */
+    margin-left: 0;
+}
+
+/* Botones de autenticación (Iniciar sesión, Crear cuenta) */
+.site-navbar__btn {
+    /* Bordes redondeados (como solicitaste) */
+    border-radius: 50px;
+    
+    /* Espaciado interno */
+    padding: 0.5rem 1.5rem;
+    
+    /* Peso de fuente */
+    font-weight: 600;
+    
+    /* Tamaño de fuente */
+    font-size: 0.9rem;
+    
+    /* Transición suave */
+    transition: all 0.3s ease;
+    
+    /* Fondo transparente por defecto */
+    background-color: transparent !important;
+    
+    /* Color del texto blanco por defecto */
+    color: #fff !important;
+    
+    /* Borde blanco con transparencia */
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    
+    /* Cursor pointer */
+    cursor: pointer;
+    
+    /* Eliminar subrayado */
+    text-decoration: none;
+    
+    /* Display inline-block para efectos */
+    display: inline-block;
+}
+
+/* Hover de AMBOS botones - TEMPORAL (solo pasa el cursor) */
+.site-navbar__btn:hover,
+.site-navbar__btn:focus {
+    /* Color de fondo al pasar el cursor (dorado/miel) */
+    background-color: var(--pp-honey) !important;
+    
+    /* Color del texto oscuro para contraste */
+    color: var(--pp-coffee-dark) !important;
+    
+    /* Borde del color de fondo */
+    border-color: var(--pp-honey) !important;
+    
+    /* Efecto de elevación */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Eliminar subrayado */
+    text-decoration: none;
+}
+
+/* Prevenir que el botón mantenga el estilo activo después de hacer click */
+.site-navbar__btn:active,
+.site-navbar__btn:focus-visible {
+    background-color: transparent !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    transform: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Pero durante el hover, mantener el estilo */
+.site-navbar__btn:hover:active {
+    background-color: var(--pp-honey) !important;
+    color: var(--pp-coffee-dark) !important;
+    border-color: var(--pp-honey) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estado ACTIVO de AMBOS botones - COLOR ESTÁTICO AL SELECCIONAR */
+.site-navbar__btn.active {
+    /* Color de fondo fijo (dorado oscuro) */
+    background-color: var(--pp-honey-dark) !important;
+    
+    /* Color del texto blanco */
+    color: #fff !important;
+    
+    /* Borde del color de fondo */
+    border-color: var(--pp-honey-dark) !important;
+    
+    /* Sombra para indicar que está seleccionado */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    
+    /* Peso de fuente más pronunciado */
+    font-weight: 700;
+}
+
+/* Hover del botón activo - mantiene el estado pero con efecto */
+.site-navbar__btn.active:hover {
+    /* Color se mantiene pero ligeramente más claro */
+    background-color: var(--pp-honey) !important;
+    
+    /* Color del texto */
+    color: var(--pp-coffee-dark) !important;
+    
+    /* Efecto de elevación */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ========================================
+   DROPDOWN DE PERFIL (Usuario autenticado)
+======================================== */
+.site-navbar__profile {
+    /* Posición relativa para el dropdown */
+    position: relative;
+}
+
+/* Toggle del dropdown de perfil */
+.site-navbar__profile-toggle {
+    /* Display flex para alinear icono y texto */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    /* Espaciado interno */
+    padding: 0.5rem 1rem !important;
+    
+    /* Bordes redondeados */
+    border-radius: 50px;
+    
+    /* Color del texto */
+    color: #fff !important;
+    
+    /* Borde igual que los demás botones */
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    
+    /* Transición suave */
+    transition: all 0.3s ease;
+}
+
+/* Hover del toggle de perfil - IGUAL que los demás botones */
+.site-navbar__profile-toggle:hover,
+.site-navbar__profile:hover .site-navbar__profile-toggle {
+    /* Color de fondo al pasar el cursor (dorado/miel) */
+    background-color: var(--pp-honey) !important;
+    
+    /* Color del texto oscuro para contraste */
+    color: var(--pp-coffee-dark) !important;
+    
+    /* Borde del color de fondo */
+    border-color: var(--pp-honey) !important;
+    
+    /* Efecto de elevación */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* Eliminar subrayado */
+    text-decoration: none;
+}
+
+/* Prevenir que el botón se quede activo al hacer click */
+.site-navbar__profile-toggle:active,
+.site-navbar__profile-toggle:focus {
+    background-color: transparent !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    transform: none;
+    box-shadow: none;
+}
+
+/* PERO cuando está hover, mantener el estilo */
+.site-navbar__profile:hover .site-navbar__profile-toggle:active,
+.site-navbar__profile:hover .site-navbar__profile-toggle:focus {
+    background-color: var(--pp-honey) !important;
+    color: var(--pp-coffee-dark) !important;
+    border-color: var(--pp-honey) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Icono de perfil */
+.site-navbar__profile-icon {
+    /* Tamaño del contenedor del icono */
+    width: 32px;
+    height: 32px;
+    
+    /* Fondo circular */
+    background-color: var(--pp-honey);
+    
+    /* Hacer circular */
+    border-radius: 50%;
+    
+    /* Centrar el SVG */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Color del icono */
+    color: var(--pp-coffee-dark);
+}
+
+/* Nombre del usuario en el perfil */
+.site-navbar__profile-name {
+    /* Peso de fuente */
+    font-weight: 600;
+    
+    /* Tamaño de fuente */
+    font-size: 0.9rem;
+    
+    /* Ocultar en pantallas pequeñas */
+    @media (max-width: 768px) {
+        display: none;
+    }
+}
+
+/* Menú desplegable del perfil */
+.site-navbar__profile-menu {
+    /* Borde redondeado */
+    border-radius: 12px;
+    
+    /* Sombra */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    
+    /* Espaciado interno */
+    padding: 0.5rem 0;
+    
+    /* SIN margen superior - pegado al botón */
+    margin-top: 0;
+    
+    /* Padding superior para separar visualmente pero mantener hover */
+    padding-top: 0.75rem;
+    
+    /* Ancho mínimo */
+    min-width: 220px;
+    
+    /* Posicionamiento absoluto */
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 1000;
+    
+    /* Fondo blanco */
+    background-color: #fff;
+    
+    /* Oculto por defecto */
+    display: none;
+    opacity: 0;
+    
+    /* Transición suave */
+    transition: opacity 0.3s ease;
+    
+    /* Asegurar que sea clickeable */
+    pointer-events: auto;
+}
+
+/* Mostrar dropdown al hacer hover en el item padre O en el menú mismo */
+.site-navbar__profile:hover .site-navbar__profile-menu,
+.site-navbar__profile-menu:hover {
+    display: block;
+    opacity: 1;
+}
+
+/* Items del menú de perfil */
+.site-navbar__profile-item {
+    /* Display flex para alinear icono y texto */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    
+    /* Espaciado interno */
+    padding: 0.7rem 1.25rem;
+    
+    /* Color del texto */
+    color: var(--pp-coffee-dark);
+    
+    /* Peso de fuente */
+    font-weight: 500;
+    
+    /* Tamaño de fuente */
+    font-size: 0.9rem;
+    
+    /* Transición suave */
+    transition: all 0.2s ease;
+}
+
+/* Hover de items del menú de perfil */
+.site-navbar__profile-item:hover {
+    /* Color de fondo */
+    background-color: var(--pp-honey-light);
+    
+    /* Desplazamiento hacia la derecha */
+    padding-left: 1.5rem;
+}
+
+/* Item de eliminar cuenta (estilo peligro) */
+.site-navbar__profile-item--danger {
+    /* Color del texto (rojo) */
+    color: #dc3545;
+}
+
+/* Hover del item de eliminar cuenta */
+.site-navbar__profile-item--danger:hover {
+    /* Color de fondo (rojo claro) */
+    background-color: #ffe5e5;
+    
+    /* Color del texto más oscuro */
+    color: #c82333;
+}
+
+/* ========================================
+   BOTÓN HAMBURGUESA (Móvil)
+======================================== */
+.site-navbar__toggler {
+    /* Borde del botón */
+    border-color: rgba(255, 255, 255, 0.5);
+    
+    /* Bordes redondeados */
+    border-radius: 8px;
+    
+    /* Espaciado interno */
+    padding: 0.5rem 0.75rem;
+    
+    /* Transición suave */
+    transition: all 0.3s ease;
+}
+
+/* Hover del botón hamburguesa */
+.site-navbar__toggler:hover {
+    /* Color de fondo */
+    background-color: rgba(255, 255, 255, 0.1);
+    
+    /* Borde más visible */
+    border-color: #fff;
+}
+
+/* Icono del botón hamburguesa */
+.navbar-toggler-icon {
+    /* Filtro para hacer el icono blanco */
+    filter: brightness(0) invert(1);
+}
+
+/* ========================================
+   RESPONSIVE - ADAPTACIONES MÓVILES
+======================================== */
+@media (max-width: 991.98px) {
+    /* Navbar en móviles */
+    .site-navbar {
+        /* Reducir padding */
+        padding: 0.75rem 0;
+    }
+    
+    /* Menú principal en móviles */
+    .site-navbar__menu {
+        /* Padding superior */
+        padding-top: 1rem;
+        
+        /* Eliminar gap (se maneja con margin) */
+        gap: 0;
+    }
+    
+    /* Items del menú en móviles */
+    .site-navbar__item {
+        /* Ancho completo */
+        width: 100%;
+        
+        /* Margen inferior */
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Links en móviles */
+    .site-navbar__link {
+        /* Ancho completo */
+        width: 100%;
+        
+        /* Alineación a la izquierda */
+        text-align: left;
+        
+        /* Padding ajustado */
+        padding: 0.75rem 1rem !important;
+    }
+    
+    /* Dropdown en móviles */
+    .site-navbar__dropdown {
+        /* Sin sombra en móviles */
+        box-shadow: none;
+        
+        /* Sin borde */
+        border: none;
+        
+        /* Padding izquierdo para indentar */
+        padding-left: 1rem;
+    }
+    
+    /* Botones de autenticación en móviles */
+    .site-navbar__auth {
+        /* Padding superior */
+        padding-top: 1rem;
+        
+        /* Borde superior */
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        
+        /* Margin superior */
+        margin-top: 1rem;
+        
+        /* Dirección de columna */
+        flex-direction: column;
+        
+        /* Ancho completo */
+        width: 100%;
+    }
+    
+    /* Botones en móviles */
+    .site-navbar__btn {
+        /* Ancho completo */
+        width: 100%;
+        
+        /* Alineación centrada */
+        text-align: center;
+    }
+    
+    /* Perfil en móviles */
+    .site-navbar__profile-toggle {
+        /* Ancho completo */
+        width: 100%;
+        
+        /* Justificar contenido */
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+/* Focus visible para navegación por teclado */
+.site-navbar__link:focus,
+.site-navbar__btn:focus,
+.site-navbar__profile-toggle:focus {
+    /* Outline personalizado */
+    outline: 2px solid var(--pp-honey);
+    outline-offset: 2px;
+}

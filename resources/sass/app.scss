@@ -1,0 +1,227 @@
+/**
+ * =====================================================
+ * ARCHIVO PRINCIPAL DE ESTILOS - PATITASPERDIDAS
+ * =====================================================
+ * 
+ * ESTRUCTURA DE IMPORTACIONES:
+ * 1. Fuentes y variables globales
+ * 2. Bootstrap (framework base)
+ * 3. Componentes globales (navbar, footer, etc.)
+ * 4. Páginas específicas (por vista)
+ * 
+ * PALETA DE COLORES:
+ * - Primario: #8c5b3d (coffee-base)
+ * - Acento: #c7814f (caramel)
+ * - Fondo: #f6ede3 (cream)
+ * - Superficie: #fff8f0 (foam)
+ */
+
+/* =====================================================
+   1. FUENTES Y VARIABLES
+   ===================================================== */
+@import url('https://fonts.bunny.net/css?family=Nunito:400,600,700&display=swap');
+@import 'variables';
+
+/* =====================================================
+   2. BOOTSTRAP (Framework CSS Base)
+   ===================================================== */
+@import 'bootstrap/scss/bootstrap';
+
+/* =====================================================
+   3. ESTILOS GLOBALES Y OVERRIDES
+   ===================================================== */
+
+/* Body principal */
+.app-body {
+    font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, rgba(246, 237, 227, 0.9), var(--pp-surface));
+    color: var(--pp-text);
+    min-height: 100vh;
+}
+
+/* Botones OAuth (Google/Facebook) */
+.btn-google {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--pp-foam);
+    border: 2px solid var(--pp-honey-dark);
+    border-radius: 50px;
+    color: var(--pp-coffee-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(217, 160, 95, 0.2);
+
+    .google-icon {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+    }
+
+    &:hover {
+        background-color: var(--pp-honey-light);
+        border-color: var(--pp-caramel);
+        box-shadow: 0 4px 12px rgba(199, 129, 79, 0.3);
+        color: var(--pp-coffee-dark);
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(217, 160, 95, 0.2);
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(199, 129, 79, 0.3);
+    }
+}
+
+.btn-facebook {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--pp-terracotta);
+    border: 2px solid var(--pp-terracotta);
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(187, 90, 58, 0.25);
+
+    .facebook-icon {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+        filter: brightness(0) invert(1);
+    }
+
+    &:hover {
+        background-color: var(--pp-terracotta-light);
+        border-color: var(--pp-terracotta-light);
+        box-shadow: 0 4px 12px rgba(212, 118, 87, 0.35);
+        color: #ffffff;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(187, 90, 58, 0.25);
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(187, 90, 58, 0.3);
+    }
+}
+
+/* Bootstrap overrides */
+.card {
+    border: 1px solid var(--pp-border);
+    box-shadow: 0 4px 12px var(--shadow-soft);
+    border-radius: 16px;
+
+    .card-header {
+        background-color: var(--pp-primary);
+        color: #fff;
+        font-weight: 600;
+        border-bottom: 2px solid var(--pp-accent);
+        border-radius: 16px 16px 0 0 !important;
+    }
+}
+
+.btn-primary {
+    background-color: var(--pp-primary);
+    border-color: var(--pp-primary);
+    color: #fff;
+
+    &:hover {
+        background-color: var(--pp-accent);
+        border-color: var(--pp-accent);
+        color: #fff;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(140, 91, 61, 0.25);
+    }
+}
+
+.form-control {
+    border: 1px solid var(--pp-border);
+
+    &:focus {
+        border-color: var(--pp-primary);
+        box-shadow: 0 0 0 0.2rem rgba(140, 91, 61, 0.15);
+    }
+}
+
+.text-danger {
+    color: var(--pp-error) !important;
+}
+
+.text-muted {
+    color: var(--pp-text-muted) !important;
+}
+
+.invalid-feedback {
+    color: var(--pp-error);
+}
+
+.is-invalid {
+    border-color: var(--pp-error);
+
+    &:focus {
+        border-color: var(--pp-error);
+        box-shadow: 0 0 0 0.2rem rgba(187, 90, 58, 0.15);
+    }
+}
+
+/* =====================================================
+   4. COMPONENTES GLOBALES
+   ===================================================== */
+// Componentes que aparecen en múltiples vistas
+@import 'components/accessibility';     // Estilos de accesibilidad
+@import 'components/brand';             // Marca y logo
+@import 'components/navbar';            // Barra de navegación
+@import 'components/footer';            // Pie de página
+@import 'components/legal';             // Documentos legales
+@import 'components/mailto';            // Manejo de enlaces mailto
+@import 'components/modal-terminos';    // Modales de términos y privacidad
+
+/* =====================================================
+   5. PÁGINAS ESPECÍFICAS
+   ===================================================== */
+// Importar hojas de estilo por vista
+
+// Vistas públicas (sin autenticación)
+@import 'pages/welcome';                // Vista de aterrizaje/landing
+@import 'pages/home';                   // Estilos home hero (usado por welcome)
+
+// Vistas de autenticación
+@import 'pages/iniciar-sesion';         // Login
+@import 'pages/registro';               // Registro
+
+// Vistas autenticadas
+@import 'pages/inicio';                 // Home/dashboard autenticado
+@import 'pages/ver-perfil';             // Ver perfil de usuario
+@import 'pages/editar-perfil';          // Editar perfil
+@import 'pages/perfil-comercial';       // Actualización a perfil comercial
+
+/* =====================================================
+   NOTA: Archivos antiguos mantenidos como fallback
+   ===================================================== */
+// Estos archivos se pueden eliminar después de verificar
+// que los nuevos funcionan correctamente:
+// - pages/_auth.scss (reemplazado por _iniciar-sesion y _registro)
+// - pages/_home.scss (reemplazado por _inicio y _welcome)
+// - pages/_profile.scss (reemplazado por _ver-perfil y _editar-perfil)

@@ -1,0 +1,14 @@
+// ============================================================================
+// Componente: Enlaces Mailto
+// ============================================================================
+// Estilos básicos para enlaces de correo electrónico
+
+// Estilos básicos para enlaces mailto
+a[href^="mailto:"] {
+    cursor: pointer;
+    text-decoration: underline;
+    
+    &:hover {
+        text-decoration: none;
+    }
+}

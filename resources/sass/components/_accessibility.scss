@@ -1,0 +1,123 @@
+:focus-visible {
+    outline: 3px solid var(--pp-honey);
+    outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: 2px solid ButtonText;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -3rem;
+    background: var(--pp-primary);
+    color: #fff;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 12px 25px var(--shadow-muted);
+    transition: top 0.2s ease;
+    z-index: 100;
+}
+
+.skip-link:focus-visible {
+    top: 1rem;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pp-text);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border-soft);
+}
+
+.status-pill__icon {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-flex;
+}
+
+.status-pill--success {
+    color: var(--pp-sage);
+    background-image: repeating-linear-gradient(45deg, rgba(143, 155, 122, 0.18) 0, rgba(143, 155, 122, 0.18) 6px, transparent 6px, transparent 12px);
+}
+
+.status-pill--warning {
+    color: var(--pp-warning);
+    background-image: repeating-linear-gradient(135deg, rgba(216, 146, 99, 0.2) 0, rgba(216, 146, 99, 0.2) 8px, transparent 8px, transparent 16px);
+}
+
+.status-pill--danger {
+    color: var(--pp-error);
+    background-image: repeating-linear-gradient(90deg, rgba(187, 90, 58, 0.18) 0, rgba(187, 90, 58, 0.18) 4px, transparent 4px, transparent 8px);
+}
+
+.feedback-banner {
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-soft);
+    background: var(--surface-elevated);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feedback-banner__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 0.4rem;
+    flex-shrink: 0;
+    background: currentColor;
+    opacity: 0.8;
+}
+
+.feedback-banner--info {
+    color: var(--pp-info);
+    background-image: repeating-linear-gradient(-45deg, rgba(231, 180, 120, 0.12) 0, rgba(231, 180, 120, 0.12) 10px, transparent 10px, transparent 20px);
+}
+
+.feedback-banner--warning {
+    color: var(--pp-warning);
+    background-image: repeating-linear-gradient(45deg, rgba(216, 146, 99, 0.15) 0, rgba(216, 146, 99, 0.15) 14px, transparent 14px, transparent 28px);
+}
+
+.feedback-banner--danger {
+    color: var(--pp-error);
+    background-image: repeating-linear-gradient(135deg, rgba(187, 90, 58, 0.16) 0, rgba(187, 90, 58, 0.16) 12px, transparent 12px, transparent 24px);
+}

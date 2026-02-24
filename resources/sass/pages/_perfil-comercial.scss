@@ -1,0 +1,129 @@
+/*
+=================================================================
+PERFIL COMERCIAL - ESTILOS
+=================================================================
+Estilos complementarios para la página de actualización a perfil comercial
+Reutiliza la estructura de auth-shell y auth-card del registro
+*/
+
+/* Precio */
+.comercial-precio-box {
+    background: var(--pp-cream);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--pp-border);
+}
+
+.comercial-precio__etiqueta {
+    font-size: 0.875rem;
+    color: var(--pp-text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.comercial-precio__cantidad {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--pp-text);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.comercial-precio__cantidad-simbolo {
+    font-size: 2rem;
+    vertical-align: super;
+}
+
+.comercial-precio__cantidad-decimal {
+    font-size: 2rem;
+}
+
+.comercial-precio__periodo {
+    font-size: 1rem;
+    color: var(--pp-text-secondary);
+    font-weight: 500;
+}
+
+/* Beneficios */
+.comercial-beneficios__titulo {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pp-text);
+    margin-bottom: 1.5rem;
+}
+
+.comercial-beneficio {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--pp-border);
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: rgba(140, 91, 61, 0.04);
+        transform: translateX(3px);
+        box-shadow: 0 2px 8px var(--shadow-soft);
+        border-color: rgba(140, 91, 61, 0.18);
+    }
+}
+
+.comercial-beneficio__icono {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(120deg, var(--pp-primary), var(--pp-accent));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.comercial-beneficio__contenido {
+    flex: 1;
+}
+
+.comercial-beneficio__titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pp-text);
+    margin-bottom: 0.25rem;
+}
+
+.comercial-beneficio__descripcion {
+    font-size: 0.875rem;
+    color: var(--pp-text-secondary);
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Sección de acción */
+.comercial-accion {
+    margin-top: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .comercial-precio__cantidad {
+        font-size: 3rem;
+    }
+
+    .comercial-beneficio {
+        padding: 0.875rem;
+    }
+
+    .comercial-beneficio__icono {
+        width: 36px;
+        height: 36px;
+        font-size: 1.125rem;
+    }
+}

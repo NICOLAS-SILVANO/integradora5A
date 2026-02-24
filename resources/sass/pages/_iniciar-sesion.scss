@@ -1,0 +1,278 @@
+/*
+=================================================================
+VISTA: INICIAR SESIÓN (LOGIN)
+=================================================================
+Estilos específicos para la vista de inicio de sesión
+Archivo: resources/views/auth/iniciar-sesion.blade.php
+*/
+
+/* Contenedor principal de la página de login */
+.auth-shell {
+    min-height: calc(100vh - 120px);
+    padding: 3rem 0 4rem;
+    background: var(--pp-background);
+}
+
+/* Hero section lateral con información de beneficios */
+.auth-hero {
+    background: linear-gradient(135deg, rgba(140, 91, 61, 0.06) 0%, rgba(199, 129, 79, 0.08) 100%);
+    border: 1px solid var(--pp-border);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: var(--pp-text);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--pp-surface);
+    font-weight: 600;
+    color: var(--pp-primary);
+    box-shadow: 0 4px 12px var(--shadow-soft);
+    border: 1px solid var(--pp-border);
+}
+
+.auth-hero__title {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 700;
+    margin: 1.25rem 0;
+    color: var(--pp-heading);
+    line-height: 1.2;
+}
+
+.auth-hero p {
+    color: var(--pp-text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.auth-hero__list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.auth-hero__list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    color: var(--pp-text);
+    font-size: 0.95rem;
+}
+
+.auth-hero__list li::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pp-accent);
+    flex-shrink: 0;
+}
+
+/* Card del formulario de login */
+.auth-card {
+    background: var(--pp-surface);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px var(--shadow-medium);
+    border: 1px solid var(--pp-border);
+}
+
+.auth-card__header {
+    margin-bottom: 2rem;
+}
+
+.auth-card__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    color: var(--pp-text-secondary);
+    font-weight: 600;
+}
+
+.auth-card__title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0.4rem 0 0.5rem;
+    color: var(--pp-heading);
+}
+
+.auth-card__header .text-muted {
+    color: var(--pp-text-secondary) !important;
+    font-size: 0.9rem;
+}
+
+/* Formulario */
+.auth-form .form-label {
+    font-weight: 600;
+    color: var(--pp-text);
+    margin-bottom: 0.5rem;
+}
+
+.auth-form .form-control {
+    border-radius: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--pp-border);
+    background: var(--pp-surface-secondary);
+    color: var(--pp-text);
+    
+    &::placeholder {
+        color: var(--pp-text-muted);
+    }
+}
+
+.auth-form .form-control:focus {
+    border-color: var(--pp-primary);
+    box-shadow: 0 0 0 0.2rem rgba(140, 91, 61, 0.15);
+    background: #fff;
+}
+
+.auth-form .form-check-input {
+    border-radius: 0.4rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-right: 0.5rem;
+    cursor: pointer;
+    border: 1px solid var(--pp-border);
+}
+
+.auth-form .form-check-input:checked {
+    background-color: var(--pp-primary);
+    border-color: var(--pp-primary);
+}
+
+.auth-form .form-check-label {
+    cursor: pointer;
+    color: var(--pp-text);
+}
+
+/* Botón primario de login */
+.auth-primary-btn {
+    background-color: var(--pp-coffee-base);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+    width: 100%;
+    
+    &:hover {
+        background-color: var(--pp-caramel);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(140, 91, 61, 0.25);
+        color: #fff;
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+/* Divider entre login normal y OAuth */
+.auth-divider {
+    position: relative;
+    text-align: center;
+    margin: 2rem 0 1.5rem;
+    font-weight: 600;
+    color: var(--pp-text-secondary);
+    font-size: 0.85rem;
+    
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        width: 40%;
+        height: 1px;
+        background: var(--pp-border);
+    }
+    
+    &::before {
+        left: 0;
+    }
+    
+    &::after {
+        right: 0;
+    }
+}
+
+/* Contenedor de botones OAuth */
+.auth-social {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Footer con enlace a registro */
+.auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--pp-text-secondary);
+    
+    a {
+        font-weight: 600;
+        color: var(--pp-primary);
+        text-decoration: none;
+        
+        &:hover {
+            color: var(--pp-accent);
+            text-decoration: underline;
+        }
+    }
+}
+
+/* Enlaces secundarios (olvidé contraseña) */
+.btn-link {
+    color: var(--pp-primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+    
+    &:hover {
+        color: var(--pp-accent);
+        text-decoration: underline;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 992px) {
+    .auth-hero {
+        margin-bottom: 2rem;
+    }
+    
+    .auth-shell {
+        padding: 2rem 0 3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .auth-shell {
+        padding: 1.5rem 0 2rem;
+    }
+    
+    .auth-hero {
+        padding: 2rem 1.5rem;
+    }
+    
+    .auth-hero__title {
+        font-size: 1.75rem;
+    }
+}

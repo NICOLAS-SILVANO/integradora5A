@@ -1,0 +1,129 @@
+/**
+ * Variables globales de diseño - PatitasPerdidas
+ * Define la paleta de colores y variables semánticas del proyecto
+ * 
+ * PALETA DE COLORES:
+ * - Tonos oscuros (texto): coffee-dark (#2f1c12), coffee-mid (#4b2d1d)
+ * - Tono base (primario): coffee-base (#8c5b3d)
+ * - Tonos cálidos (acentos): caramel (#c7814f), honey (#e7b478)
+ * - Tonos claros (fondos): cream (#f6ede3), foam (#fff8f0)
+ * - Colores funcionales: sage (éxito), clay (advertencia), terracotta (error)
+ */
+
+/* =====================================================
+   PALETA DE COLORES PRINCIPAL
+   ===================================================== */
+$pp-palette: (
+	'coffee-dark': #2f1c12,      // Texto principal oscuro
+	'coffee-mid': #4b2d1d,       // Encabezados y texto secundario
+	'coffee-base': #8c5b3d,      // Color primario (botones, enlaces)
+	'caramel': #c7814f,          // Acento cálido
+	'honey': #e7b478,            // Acento claro/highlights
+	'honey-dark': #d9a05f,       // Honey más oscuro para hover
+	'honey-light': #f5d9b3,      // Honey más claro para fondos
+	'clay': #d89263,             // Advertencia
+	'terracotta': #bb5a3a,       // Error/peligro
+	'terracotta-light': #d47657, // Terracotta más claro para hover
+	'sage': #8f9b7a,             // Éxito
+	'cream': #f6ede3,            // Fondo principal
+	'foam': #fff8f0              // Superficie elevada / cards
+);
+
+/* =====================================================
+   COLORES SEMÁNTICOS (Uso en componentes)
+   ===================================================== */
+// Colores de texto
+$color-text: map-get($pp-palette, 'coffee-dark');         // #2f1c12 - Texto principal
+$color-text-secondary: #5a4a42;                           // Texto secundario (más claro)
+$color-text-muted: #7d6d65;                               // Texto deshabilitado/sutil
+$color-heading: map-get($pp-palette, 'coffee-mid');       // #4b2d1d - Encabezados
+
+// Colores de marca/funcionales
+$color-primary: map-get($pp-palette, 'coffee-base');      // #8c5b3d - Botones primarios
+$color-accent: map-get($pp-palette, 'caramel');           // #c7814f - Enlaces, acentos
+$color-highlight: map-get($pp-palette, 'honey');          // #e7b478 - Highlights
+
+// Colores de fondo
+$color-background: map-get($pp-palette, 'cream');         // #f6ede3 - Fondo body
+$color-surface: map-get($pp-palette, 'foam');             // #fff8f0 - Cards, superficies
+$color-surface-secondary: #fdfbf7;                        // Superficie alternativa
+
+// Colores de estado
+$color-success: map-get($pp-palette, 'sage');             // #8f9b7a - Éxito
+$color-warning: map-get($pp-palette, 'clay');             // #d89263 - Advertencia
+$color-error: map-get($pp-palette, 'terracotta');         // #bb5a3a - Error
+$color-info: mix($color-highlight, $color-accent, 55%);   // Información
+$color-neutral: mix($color-heading, $color-surface, 35%); // Neutral
+
+// Colores de borde
+$color-border: rgba(47, 28, 18, 0.12);                    // Bordes sutiles
+$color-border-strong: rgba(47, 28, 18, 0.25);             // Bordes visibles
+
+/* =====================================================
+   CONFIGURACIÓN GLOBAL
+   ===================================================== */
+// Body
+$body-bg: $color-background;
+$body-color: $color-text;
+
+// Typography
+$font-family-sans-serif: 'Nunito', sans-serif;
+$font-size-base: 0.9rem;
+$line-height-base: 1.6;
+
+// Bootstrap Overrides
+$primary: $color-primary;
+$secondary: $color-neutral;
+$success: $color-success;
+$warning: $color-warning;
+$danger: $color-error;
+$info: $color-info;
+
+// Links
+$link-color: $color-accent;
+$link-hover-color: $color-highlight;
+
+/* =====================================================
+   VARIABLES CSS (Para uso en JavaScript/HTML)
+   ===================================================== */
+:root {
+    // Paleta principal
+    --pp-coffee-dark: #{map-get($pp-palette, 'coffee-dark')};
+    --pp-coffee-mid: #{map-get($pp-palette, 'coffee-mid')};
+    --pp-coffee-base: #{map-get($pp-palette, 'coffee-base')};
+    --pp-caramel: #{map-get($pp-palette, 'caramel')};
+    --pp-honey: #{map-get($pp-palette, 'honey')};
+    --pp-honey-dark: #{map-get($pp-palette, 'honey-dark')};
+    --pp-honey-light: #{map-get($pp-palette, 'honey-light')};
+    --pp-clay: #{map-get($pp-palette, 'clay')};
+    --pp-terracotta: #{map-get($pp-palette, 'terracotta')};
+    --pp-terracotta-light: #{map-get($pp-palette, 'terracotta-light')};
+    --pp-sage: #{map-get($pp-palette, 'sage')};
+    --pp-cream: #{map-get($pp-palette, 'cream')};
+    --pp-foam: #{map-get($pp-palette, 'foam')};
+    
+    // Semánticos
+    --pp-text: #{$color-text};
+    --pp-text-secondary: #{$color-text-secondary};
+    --pp-text-muted: #{$color-text-muted};
+    --pp-heading: #{$color-heading};
+    --pp-primary: #{$color-primary};
+    --pp-accent: #{$color-accent};
+    --pp-highlight: #{$color-highlight};
+    --pp-background: #{$color-background};
+    --pp-surface: #{$color-surface};
+    --pp-surface-secondary: #{$color-surface-secondary};
+    --pp-border: #{$color-border};
+    --pp-border-strong: #{$color-border-strong};
+    
+    // Estados
+    --pp-success: #{$color-success};
+    --pp-warning: #{$color-warning};
+    --pp-error: #{$color-error};
+    --pp-info: #{$color-info};
+    
+    // Sombras (para contraste)
+    --shadow-soft: rgba(47, 28, 18, 0.06);
+    --shadow-medium: rgba(47, 28, 18, 0.12);
+    --shadow-strong: rgba(47, 28, 18, 0.18);
+}

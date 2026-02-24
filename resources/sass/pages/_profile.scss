@@ -1,0 +1,389 @@
+// =================================================================
+// PROFILE PAGES STYLES
+// =================================================================
+// Estilos específicos para las vistas de perfil (ver y editar)
+// Sigue la paleta PatitasPerdidas y el diseño de auth
+
+// Shell contenedor de perfil
+.profile-shell {
+    min-height: calc(100vh - 200px);
+    background: linear-gradient(135deg, rgba(246, 237, 227, 0.9), var(--surface-elevated));
+    padding: 2rem 0;
+}
+
+// Tarjeta principal de perfil
+.profile-card {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(47, 28, 18, 0.08);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 576px) {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+}
+
+// Header de la tarjeta
+.profile-card__header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--pp-cream);
+}
+
+.profile-card__title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pp-coffee-dark);
+    margin-bottom: 0.5rem;
+
+    @media (max-width: 576px) {
+        font-size: 1.5rem;
+    }
+}
+
+// Sección de avatar y nombre (vista show)
+.profile-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--pp-cream);
+
+    @media (max-width: 576px) {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--pp-honey-light);
+    box-shadow: 0 4px 12px rgba(47, 28, 18, 0.1);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (max-width: 576px) {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+.profile-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--pp-honey), var(--pp-caramel));
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.profile-user-name {
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--pp-coffee-dark);
+        margin-bottom: 0.5rem;
+
+        @media (max-width: 576px) {
+            font-size: 1.5rem;
+        }
+    }
+}
+
+.profile-verified-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--pp-sage);
+    color: #ffffff;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+// Secciones dentro de la tarjeta
+.profile-section {
+    margin-bottom: 2rem;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.profile-section__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pp-coffee-mid);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--pp-honey-light);
+}
+
+// Grid de información
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.profile-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.profile-info-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--pp-coffee-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.profile-info-value {
+    font-size: 1rem;
+    color: var(--pp-coffee-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &--verified {
+        color: var(--pp-sage);
+        font-weight: 600;
+    }
+}
+
+.profile-provider-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+// Formulario de perfil (vista edit)
+.profile-form {
+    .form-label {
+        font-weight: 600;
+        color: var(--pp-coffee-mid);
+        margin-bottom: 0.5rem;
+
+        .text-danger {
+            color: var(--pp-terracotta);
+        }
+    }
+
+    .form-control {
+        border-radius: 1rem;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--pp-honey-light);
+        font-size: 1rem;
+        transition: all 0.2s ease;
+
+        &:focus {
+            border-color: var(--pp-caramel);
+            box-shadow: 0 0 0 0.2rem rgba(231, 180, 120, 0.25);
+        }
+
+        &.is-invalid {
+            border-color: var(--pp-terracotta);
+        }
+    }
+
+    .invalid-feedback {
+        color: var(--pp-terracotta);
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+}
+
+// Botones de acción
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--pp-cream);
+
+    @media (max-width: 576px) {
+        flex-direction: column;
+    }
+}
+
+.profile-btn {
+    padding: 0.875rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(47, 28, 18, 0.15);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &--primary {
+        background: linear-gradient(135deg, var(--pp-coffee-base), var(--pp-caramel));
+        color: #ffffff;
+
+        &:hover {
+            background: linear-gradient(135deg, var(--pp-coffee-mid), var(--pp-coffee-base));
+            color: #ffffff;
+        }
+    }
+
+    &--danger {
+        background-color: var(--pp-terracotta);
+        color: #ffffff;
+
+        &:hover {
+            background-color: var(--pp-coffee-dark);
+        }
+    }
+}
+
+// Modal de suspensión
+.suspend-warning-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0;
+
+    li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+
+        &:before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+        }
+    }
+}
+
+// Overrides de Bootstrap Modal para seguir el tema
+.modal-content {
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 12px 40px rgba(47, 28, 18, 0.2);
+}
+
+.modal-header {
+    border-bottom: 2px solid var(--pp-cream);
+    padding: 1.5rem 2rem;
+
+    .modal-title {
+        font-weight: 700;
+        color: var(--pp-coffee-dark);
+    }
+
+    .btn-close {
+        &:focus {
+            box-shadow: 0 0 0 0.2rem rgba(231, 180, 120, 0.25);
+        }
+    }
+}
+
+.modal-body {
+    padding: 2rem;
+    color: var(--pp-coffee-dark);
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.modal-footer {
+    border-top: 2px solid var(--pp-cream);
+    padding: 1.5rem 2rem;
+
+    .btn {
+        border-radius: 50px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--pp-coffee-base), var(--pp-caramel));
+        border: none;
+
+        &:hover {
+            background: linear-gradient(135deg, var(--pp-coffee-mid), var(--pp-coffee-base));
+        }
+    }
+
+    .btn-secondary {
+        background-color: var(--pp-cream);
+        color: var(--pp-coffee-mid);
+        border: 2px solid var(--pp-honey-light);
+
+        &:hover {
+            background-color: var(--pp-honey-light);
+            border-color: var(--pp-honey);
+        }
+    }
+
+    .btn-danger {
+        background-color: var(--pp-terracotta);
+        border: none;
+
+        &:hover {
+            background-color: var(--pp-coffee-dark);
+        }
+    }
+}
+
+// Alertas de Bootstrap personalizadas
+.alert {
+    border-radius: 1rem;
+    border: none;
+    padding: 1rem 1.5rem;
+
+    &-success {
+        background-color: rgba(143, 155, 122, 0.15);
+        color: var(--pp-coffee-dark);
+        border-left: 4px solid var(--pp-sage);
+    }
+
+    &-danger {
+        background-color: rgba(187, 90, 58, 0.15);
+        color: var(--pp-coffee-dark);
+        border-left: 4px solid var(--pp-terracotta);
+    }
+
+    &-warning {
+        background-color: rgba(216, 146, 99, 0.15);
+        color: var(--pp-coffee-dark);
+        border-left: 4px solid var(--pp-clay);
+    }
+
+    .btn-close {
+        &:focus {
+            box-shadow: 0 0 0 0.2rem rgba(231, 180, 120, 0.25);
+        }
+    }
+}

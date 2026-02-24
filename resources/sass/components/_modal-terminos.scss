@@ -1,0 +1,232 @@
+/*
+=================================================================
+MODAL DE TÉRMINOS Y CONDICIONES - PatitasPerdidas
+=================================================================
+Modales para mostrar términos y condiciones y política de privacidad
+durante el proceso de registro de usuarios
+*/
+
+/* ========================================
+   OVERLAY DEL MODAL
+======================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(47, 28, 18, 0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+    
+    &.active {
+        display: flex;
+        animation: fadeIn 0.2s ease;
+    }
+}
+
+/* ========================================
+   CONTENEDOR DEL MODAL
+======================================== */
+.modal-container {
+    background: var(--pp-foam);
+    border-radius: 12px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(47, 28, 18, 0.2), 
+                0 10px 10px -5px rgba(47, 28, 18, 0.1);
+    margin: auto;
+    animation: slideUp 0.3s ease;
+    
+    &--large {
+        max-width: 900px;
+    }
+}
+
+/* ========================================
+   HEADER DEL MODAL
+======================================== */
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid $color-border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pp-coffee-dark);
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: $color-text-muted;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        color: var(--pp-coffee-dark);
+        background-color: var(--pp-cream);
+    }
+}
+
+/* ========================================
+   BODY DEL MODAL
+======================================== */
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+    color: $color-text-secondary;
+    line-height: 1.7;
+    
+    h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        color: var(--pp-coffee-mid);
+        
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+    
+    p {
+        margin-bottom: 1rem;
+    }
+    
+    ul {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+        list-style-type: disc;
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+    }
+}
+
+/* ========================================
+   FOOTER DEL MODAL
+======================================== */
+.modal-footer {
+    padding: 1.5rem;
+    border-top: 1px solid $color-border;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    
+    .btn-primary {
+        padding: 0.625rem 1.25rem;
+        background-color: var(--pp-coffee-base);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background-color: var(--pp-coffee-mid);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(47, 28, 18, 0.15);
+        }
+    }
+    
+    .btn-secondary {
+        padding: 0.625rem 1.25rem;
+        background-color: var(--pp-cream);
+        color: var(--pp-coffee-mid);
+        border: 1px solid $color-border;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            background-color: var(--pp-honey-light);
+            border-color: var(--pp-honey-dark);
+        }
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+    .modal-container {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        margin: 0;
+    }
+    
+    .modal-header {
+        padding: 1rem;
+    }
+    
+    .modal-title {
+        font-size: 1.25rem;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-footer {
+        padding: 1rem;
+        flex-direction: column;
+        
+        .btn-primary,
+        .btn-secondary {
+            width: 100%;
+        }
+    }
+}
+
+/* ========================================
+   ANIMACIONES
+======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

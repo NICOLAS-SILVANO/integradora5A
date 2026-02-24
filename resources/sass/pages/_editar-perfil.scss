@@ -1,0 +1,270 @@
+/*
+=================================================================
+VISTA: EDITAR PERFIL (PROFILE EDIT)
+=================================================================
+Estilos específicos para la vista de edición de perfil de usuario
+Archivo: resources/views/perfil/editar.blade.php
+*/
+
+/* Contenedor del formulario de edición */
+.editar-perfil-container {
+    padding: 3rem 0 4rem;
+    background: var(--pp-background);
+    min-height: calc(100vh - 120px);
+}
+
+/* Card del formulario */
+.editar-perfil-card {
+    background: var(--pp-surface);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px var(--shadow-medium);
+    border: 1px solid var(--pp-border);
+}
+
+/* Header del formulario */
+.editar-perfil-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--pp-border);
+    
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--pp-heading);
+        margin: 0 0 0.5rem;
+    }
+    
+    p {
+        color: var(--pp-text-secondary);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+}
+
+/* Formulario de edición */
+.editar-perfil-form {
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: var(--pp-text);
+        margin-bottom: 0.5rem;
+        display: block;
+        
+        &.required::after {
+            content: '*';
+            color: var(--pp-error);
+            margin-left: 0.25rem;
+        }
+    }
+    
+    .form-control,
+    .form-select {
+        border-radius: 1rem;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--pp-border);
+        background: var(--pp-surface-secondary);
+        color: var(--pp-text);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        
+        &::placeholder {
+            color: var(--pp-text-muted);
+        }
+        
+        &:focus {
+            border-color: var(--pp-primary);
+            box-shadow: 0 0 0 0.2rem rgba(140, 91, 61, 0.15);
+            background: #fff;
+            outline: none;
+        }
+    }
+    
+    .form-text {
+        color: var(--pp-text-secondary);
+        font-size: 0.85rem;
+        margin-top: 0.35rem;
+    }
+    
+    .invalid-feedback {
+        color: var(--pp-error);
+        font-size: 0.85rem;
+        margin-top: 0.35rem;
+        display: block;
+    }
+    
+    .is-invalid {
+        border-color: var(--pp-error);
+        
+        &:focus {
+            box-shadow: 0 0 0 0.2rem rgba(187, 90, 58, 0.15);
+        }
+    }
+}
+
+/* Sección de foto de perfil */
+.perfil-photo-section {
+    background: var(--pp-surface-secondary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px dashed var(--pp-border);
+    
+    .current-photo {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--pp-primary);
+        }
+        
+        .photo-info {
+            flex: 1;
+            
+            h4 {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--pp-heading);
+                margin: 0 0 0.25rem;
+            }
+            
+            p {
+                color: var(--pp-text-secondary);
+                font-size: 0.85rem;
+                margin: 0;
+            }
+        }
+    }
+    
+    input[type='file'] {
+        width: 100%;
+        cursor: pointer;
+        
+        &::file-selector-button {
+            background: var(--pp-primary);
+            color: #fff;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 999px;
+            font-weight: 600;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:hover {
+                background: var(--pp-accent);
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(140, 91, 61, 0.25);
+            }
+        }
+    }
+}
+
+/* Botones de acción del formulario */
+.editar-perfil-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--pp-border);
+}
+
+.btn-guardar {
+    flex: 1;
+    background: linear-gradient(120deg, var(--pp-primary), var(--pp-accent));
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(140, 91, 61, 0.3);
+        color: #fff;
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+    
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.btn-cancelar {
+    flex: 0 0 auto;
+    background: var(--pp-surface-secondary);
+    color: var(--pp-text);
+    border: 1px solid var(--pp-border);
+    border-radius: 50px;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    
+    &:hover {
+        background: var(--pp-surface);
+        border-color: var(--pp-primary);
+        color: var(--pp-primary);
+        text-decoration: none;
+    }
+}
+
+/* Grid de campos */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    
+    &.form-row--single {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+    .editar-perfil-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .editar-perfil-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .editar-perfil-actions {
+        flex-direction: column;
+        
+        .btn-guardar,
+        .btn-cancelar {
+            width: 100%;
+        }
+    }
+    
+    .perfil-photo-section .current-photo {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}

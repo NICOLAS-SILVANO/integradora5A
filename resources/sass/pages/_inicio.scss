@@ -1,0 +1,294 @@
+/*
+=================================================================
+VISTA: INICIO (HOME - DASHBOARD AUTENTICADO)
+=================================================================
+Estilos específicos para la vista de inicio/dashboard para usuarios autenticados
+Archivo: resources/views/home.blade.php
+*/
+
+/* Contenedor principal del dashboard */
+.inicio-main {
+    padding: 0;
+    background: var(--pp-background);
+    min-height: calc(100vh - 120px);
+}
+
+/* Navegación sticky */
+.inicio-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: var(--pp-coffee-mid);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px var(--shadow-medium);
+}
+
+.inicio-nav__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+/* Hero section con fondo */
+.inicio-hero {
+    position: relative;
+    padding: 4rem 0;
+    color: #fff;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+}
+
+.inicio-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(47, 28, 18, 0.88) 0%,
+            rgba(75, 45, 29, 0.8) 50%,
+            rgba(140, 91, 61, 0.65) 100%
+        );
+        z-index: 1;
+    }
+}
+
+.inicio-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+.inicio-hero__greeting {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: var(--pp-honey);
+    letter-spacing: 0.05em;
+}
+
+.inicio-hero__title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 1.25rem;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.inicio-hero__subtitle {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 650px;
+}
+
+.inicio-hero__stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.inicio-stat {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    padding: 1.25rem 1.75rem;
+    border-radius: 16px;
+    
+    &__value {
+        display: block;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.25rem;
+    }
+    
+    &__label {
+        display: block;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+    }
+}
+
+/* Contenido principal del dashboard */
+.inicio-content {
+    padding: 3rem 0 4rem;
+}
+
+/* Sección de tarjetas rápidas */
+.inicio-quick-actions {
+    margin-bottom: 3rem;
+}
+
+.inicio-section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--pp-heading);
+    margin: 0 0 1.5rem;
+}
+
+.inicio-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.inicio-card {
+    background: var(--pp-surface);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--pp-border);
+    box-shadow: 0 4px 16px var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px var(--shadow-medium);
+    }
+    
+    &__icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--pp-primary), var(--pp-accent));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #fff;
+    }
+    
+    &__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--pp-heading);
+        margin: 0 0 0.75rem;
+    }
+    
+    &__description {
+        color: var(--pp-text-secondary);
+        line-height: 1.5;
+        margin: 0 0 1.25rem;
+        font-size: 0.95rem;
+    }
+    
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--pp-primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        
+        &:hover {
+            color: var(--pp-accent);
+        }
+    }
+}
+
+/* Sección de actividad reciente */
+.inicio-activity {
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    &__list {
+        background: var(--pp-surface);
+        border-radius: 20px;
+        padding: 1.5rem;
+        border: 1px solid var(--pp-border);
+    }
+}
+
+.inicio-activity-item {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--pp-border);
+    
+    &:last-child {
+        border-bottom: none;
+    }
+    
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 0.5rem;
+    }
+    
+    &__title {
+        font-weight: 600;
+        color: var(--pp-heading);
+        margin: 0;
+    }
+    
+    &__time {
+        font-size: 0.85rem;
+        color: var(--pp-text-muted);
+    }
+    
+    &__description {
+        color: var(--pp-text-secondary);
+        font-size: 0.95rem;
+        margin: 0;
+        line-height: 1.5;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 992px) {
+    .inicio-hero {
+        min-height: 350px;
+        padding: 3rem 0;
+    }
+    
+    .inicio-hero__title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .inicio-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .inicio-hero__stats {
+        width: 100%;
+        
+        .inicio-stat {
+            flex: 1;
+            text-align: center;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .inicio-content {
+        padding: 2rem 0 3rem;
+    }
+    
+    .inicio-hero__stats {
+        flex-direction: column;
+    }
+}
